@@ -58,6 +58,7 @@ public class EggEvent {
 				
 				Chicken chicken = new Chicken(EntityType.CHICKEN, world);
 				chicken.setPos(iposvec.x, iposvec.y+1, iposvec.z);
+				chicken.setPersistenceRequired();
 				if (ConfigHandler.newHatchlingIsBaby) {
 					chicken.setAge(-24000);
 				}
