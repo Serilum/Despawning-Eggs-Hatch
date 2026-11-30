@@ -3,12 +3,15 @@ package com.serilum.despawningeggshatch.events;
 import com.natamus.collective.data.GlobalVariables;
 import com.serilum.despawningeggshatch.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.chicken.Chicken;
+import net.minecraft.world.entity.animal.chicken.ChickenVariant;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.EggItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HayBlock;
@@ -23,7 +26,12 @@ public class EggEvent {
 		}
 		
 		ItemStack itemstack = entityitem.getItem();
-		if (!itemstack.getItem().equals(Items.EGG)) {
+		if (!(itemstack.getItem() instanceof EggItem)) {
+			return;
+		}
+
+		Holder<ChickenVariant> chickenVariant = itemstack.get(DataComponents.CHICKEN_VARIANT);
+		if (chickenVariant == null) {
 			return;
 		}
 		
@@ -58,6 +66,8 @@ public class EggEvent {
 				
 				Chicken chicken = new Chicken(EntityType.CHICKEN, world);
 				chicken.setPos(iposvec.x, iposvec.y+1, iposvec.z);
+				chicken.setPersistenceRequired();
+				chicken.setVariant(chickenVariant);
 				if (ConfigHandler.newHatchlingIsBaby) {
 					chicken.setAge(-24000);
 				}
