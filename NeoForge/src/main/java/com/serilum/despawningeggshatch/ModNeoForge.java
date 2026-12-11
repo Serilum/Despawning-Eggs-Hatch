@@ -1,7 +1,7 @@
 package com.serilum.despawningeggshatch;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.despawningeggshatch.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.despawningeggshatch.neoforge.events.NeoForgeEggEvent;
 import com.serilum.despawningeggshatch.util.Reference;

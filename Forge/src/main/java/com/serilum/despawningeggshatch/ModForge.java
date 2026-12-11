@@ -1,7 +1,7 @@
 package com.serilum.despawningeggshatch;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.despawningeggshatch.forge.config.IntegrateForgeConfig;
 import com.serilum.despawningeggshatch.forge.events.ForgeEggEvent;
 import com.serilum.despawningeggshatch.util.Reference;

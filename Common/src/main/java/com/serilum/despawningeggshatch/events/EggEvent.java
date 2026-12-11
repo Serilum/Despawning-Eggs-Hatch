@@ -1,6 +1,6 @@
 package com.serilum.despawningeggshatch.events;
 
-import com.natamus.collective.data.GlobalVariables;
+import com.serilum.collective.data.GlobalVariables;
 import com.serilum.despawningeggshatch.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
